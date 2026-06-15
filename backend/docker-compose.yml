@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: campus-connect-app
+    container_name: campus-connect-app
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    container_name: campus-connect-db
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_DATABASE: campus_connect
+      MARIADB_USER: campus_user
+      MARIADB_PASSWORD: campus_password
+      MARIADB_ROOT_PASSWORD: root_password
+    volumes:
+      - campus_db_data:/var/lib/mysql
+
+volumes:
+  campus_db_data:
+    driver: local
