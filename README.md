@@ -1,8 +1,8 @@
-Buatkan aplikasi mobile Android menggunakan Flutter dengan nama "CampusConnect".
+aplikasi mobile Android menggunakan Flutter dengan nama "CampusConnect".
 
 CampusConnect adalah aplikasi sosial dan informasi khusus mahasiswa kampus yang menggabungkan fitur komunitas, informasi akademik, dan interaksi mahasiswa dalam satu platform.
 
-Gunakan arsitektur client-server:
+arsitektur client-server:
 
 Frontend:
 
